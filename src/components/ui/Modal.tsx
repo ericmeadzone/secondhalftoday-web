@@ -9,9 +9,11 @@ interface ModalProps {
   onClose: () => void;
   title?: string;
   children: React.ReactNode;
+  /** Optional class for the content wrapper (e.g. max-w-xl for wider modals) */
+  contentClassName?: string;
 }
 
-export function Modal({ isOpen, onClose, title, children }: ModalProps) {
+export function Modal({ isOpen, onClose, title, children, contentClassName }: ModalProps) {
   useEffect(() => {
     const handleEscape = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
@@ -36,14 +38,14 @@ export function Modal({ isOpen, onClose, title, children }: ModalProps) {
       aria-labelledby={title ? "modal-title" : undefined}
     >
       <div
-        className="absolute inset-0 bg-slate-900/50"
+        className="absolute inset-0 bg-black/35"
         onClick={onClose}
         aria-hidden="true"
       />
-      <div className="relative w-full max-w-md rounded-xl bg-white shadow-xl">
+      <div className={`relative w-full rounded-[var(--radius-xl)] border border-[var(--color-border-light)] bg-white shadow-[var(--shadow-modal)] ${contentClassName ?? "max-w-[340px]"}`}>
         {title && (
-          <div className="flex items-center justify-between border-b border-slate-100 px-4 py-3">
-            <h2 id="modal-title" className="text-lg font-semibold text-slate-900">
+          <div className="flex items-center justify-between border-b border-[var(--color-border-light)] px-4 py-3">
+            <h2 id="modal-title" className="font-[var(--font-display)] text-[19px] font-semibold text-[var(--color-text-primary)]">
               {title}
             </h2>
             <Button type="button" variant="ghost" size="sm" onClick={onClose} aria-label="Close">

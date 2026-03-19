@@ -45,12 +45,15 @@ export default function SignupPage() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-50 px-4">
-      <div className="w-full max-w-sm">
+    <div className="flex min-h-screen items-center justify-center bg-slate-50 px-6">
+      <div className="w-full max-w-md">
         <h1 className="text-center text-2xl font-bold text-slate-900">
           Create your {APP_NAME} account
         </h1>
-        <form onSubmit={handleSubmit} className="mt-8 space-y-4">
+        <p className="mt-3 text-center text-base text-slate-600">
+          Free to use. Your data stays private.
+        </p>
+        <form onSubmit={handleSubmit} className="mt-10 space-y-6">
           <Input
             label="Email"
             type="email"
@@ -61,20 +64,21 @@ export default function SignupPage() {
           />
           <Input
             label="Password"
+            description="At least 8 characters, with uppercase, lowercase, and a number"
             type="password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            placeholder="At least 8 characters, with uppercase, lowercase, and number"
+            placeholder="••••••••"
             autoComplete="new-password"
           />
           {error && (
-            <p className="text-sm text-red-600">{error}</p>
+            <p className="text-base text-red-600" role="alert">{error}</p>
           )}
-          <Button type="submit" className="w-full" isLoading={isLoading}>
+          <Button type="submit" className="w-full" size="lg" isLoading={isLoading}>
             Create account
           </Button>
         </form>
-        <p className="mt-6 text-center text-sm text-slate-600">
+        <p className="mt-8 text-center text-base text-slate-600">
           Already have an account?{" "}
           <Link href={ROUTES.login} className="font-medium text-amber-600 hover:text-amber-700">
             Sign in

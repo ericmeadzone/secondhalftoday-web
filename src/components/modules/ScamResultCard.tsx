@@ -20,7 +20,7 @@ export function ScamResultCard({ flagged, matches }: ScamResultCardProps) {
 
   return (
     <div
-      className={`rounded-xl border-2 p-4 ${
+      className={`rounded-xl border-2 p-5 ${
         flagged
           ? "border-amber-300 bg-amber-50"
           : "border-green-200 bg-green-50"
@@ -28,7 +28,7 @@ export function ScamResultCard({ flagged, matches }: ScamResultCardProps) {
     >
       <div className="flex items-center gap-2">
         <span
-          className={`font-semibold ${
+          className={`text-lg font-semibold ${
             flagged ? "text-amber-900" : "text-green-900"
           }`}
         >
@@ -36,9 +36,9 @@ export function ScamResultCard({ flagged, matches }: ScamResultCardProps) {
         </span>
       </div>
       {matches.length > 0 && (
-        <ul className="mt-3 space-y-2">
+        <ul className="mt-4 space-y-3 text-base">
           {matches.map((m, i) => (
-            <li key={i} className="flex flex-wrap items-start gap-2 text-sm">
+            <li key={i} className="flex flex-wrap items-start gap-2">
               <Badge variant={severityVariant[m.severity]}>{m.category}</Badge>
               <span className="text-slate-700">{m.message}</span>
               <span className="text-slate-500">(&quot;{m.match}&quot;)</span>
@@ -46,6 +46,10 @@ export function ScamResultCard({ flagged, matches }: ScamResultCardProps) {
           ))}
         </ul>
       )}
+      <p className="mt-4 text-base text-slate-600">
+        This is guidance only. Do not send money or share personal information
+        until you have verified things independently.
+      </p>
     </div>
   );
 }

@@ -45,12 +45,15 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-50 px-4">
-      <div className="w-full max-w-sm">
+    <div className="flex min-h-screen items-center justify-center bg-slate-50 px-6">
+      <div className="w-full max-w-md">
         <h1 className="text-center text-2xl font-bold text-slate-900">
           Sign in to {APP_NAME}
         </h1>
-        <form onSubmit={handleSubmit} className="mt-8 space-y-4">
+        <p className="mt-3 text-center text-base text-slate-600">
+          Enter your email and password to continue.
+        </p>
+        <form onSubmit={handleSubmit} className="mt-10 space-y-6">
           <Input
             label="Email"
             type="email"
@@ -68,13 +71,18 @@ export default function LoginPage() {
             autoComplete="current-password"
           />
           {error && (
-            <p className="text-sm text-red-600">{error}</p>
+            <p className="text-base text-red-600" role="alert">{error}</p>
           )}
-          <Button type="submit" className="w-full" isLoading={isLoading}>
+          <Button type="submit" className="w-full" size="lg" isLoading={isLoading}>
             Sign in
           </Button>
         </form>
-        <p className="mt-6 text-center text-sm text-slate-600">
+        <div className="mt-5 text-center">
+          <Link href={ROUTES.forgotPassword} className="text-[15px] font-medium text-amber-600 hover:text-amber-700 underline">
+            Forgot password?
+          </Link>
+        </div>
+        <p className="mt-8 text-center text-base text-slate-600">
           Don&apos;t have an account?{" "}
           <Link href={ROUTES.signup} className="font-medium text-amber-600 hover:text-amber-700">
             Sign up

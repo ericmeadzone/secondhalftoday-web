@@ -6,7 +6,7 @@ interface CardProps {
 export function Card({ children, className = "" }: CardProps) {
   return (
     <div
-      className={`rounded-xl border border-slate-200 bg-white shadow-sm ${className}`}
+      className={`rounded-[var(--radius-lg)] border border-[var(--color-border-light)] bg-[var(--color-bg-card)] shadow-[var(--shadow-card)] ${className}`}
     >
       {children}
     </div>
@@ -15,12 +15,12 @@ export function Card({ children, className = "" }: CardProps) {
 
 export function CardHeader({ children, className = "" }: CardProps) {
   return (
-    <div className={`border-b border-slate-100 px-4 py-3 sm:px-6 ${className}`}>
+    <div className={`border-b border-[var(--color-border-light)] px-5 py-4 sm:px-6 ${className}`}>
       {children}
     </div>
   );
 }
 
 export function CardContent({ children, className = "" }: CardProps) {
-  return <div className={`px-4 py-4 sm:px-6 ${className}`}>{children}</div>;
+  return <div className={`px-5 py-5 sm:px-6 ${className}`}>{children}</div>;
 }

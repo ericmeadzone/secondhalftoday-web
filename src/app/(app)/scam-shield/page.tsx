@@ -1,69 +1,52 @@
-"use client";
+import { createClient } from "@/lib/supabase/server";
+import ScamShieldClient from "./ScamShieldClient";
 
-import { useState } from "react";
-import { Shield } from "lucide-react";
-import { SectionHeader } from "@/components/modules/SectionHeader";
-import { ScamResultCard } from "@/components/modules/ScamResultCard";
-import { Button } from "@/components/ui/Button";
-import { Textarea } from "@/components/ui/Textarea";
-import { checkAgainstRules } from "@/lib/scam-rules";
+export default async function ScamShieldPage() {
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
 
-export default function ScamShieldPage() {
-  const [text, setText] = useState("");
-  const [result, setResult] = useState<{
-    flagged: boolean;
-    matches: Array<{ category: string; severity: "high" | "medium" | "low"; message: string; match: string }>;
-  } | null>(null);
-  const [isLoading, setIsLoading] = useState(false);
-
-  async function handleCheck(e: React.FormEvent) {
-    e.preventDefault();
-    if (!text.trim()) return;
-
-    setIsLoading(true);
-    try {
-      const res = await fetch("/api/scam-check", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ text: text.trim() }),
-      });
-      const data = await res.json();
-      setResult({ flagged: data.flagged, matches: data.matches ?? [] });
-    } catch {
-      setResult({ flagged: false, matches: [] });
-    } finally {
-      setIsLoading(false);
-    }
-  }
+  const [
+    { data: scansData },
+    { data: familyMembersData },
+  ] = await Promise.all([
+    user
+      ? await supabase
+          .from("scam_checks")
+          .select("*")
+          .eq("user_id", user.id)
+          .order("created_at", { ascending: false })
+          .limit(10)
+      : { data: null },
+    user
+      ? await supabase
+          .from("family_members")
+          .select("id, user_id, email, name, relationship, phone, roles, notes, created_at")
+          .eq("user_id", user.id)
+          .order("created_at", { ascending: true })
+      : { data: null },
+  ]);
+  const scans = scansData ?? [];
+  const familyMembers = familyMembersData ?? [];
 
   return (
     <div>
       <h1 className="text-2xl font-bold text-slate-900">Scam Shield</h1>
-      <p className="mt-1 text-slate-600">
-        Paste an email or message to check for common scam patterns
+      <p className="mt-2 text-[15px] text-slate-700">
+        Paste any suspicious email or message below and we&apos;ll check it for scams. Your scans are always private.
       </p>
+      <div className="mt-4 rounded-lg border-2 border-amber-200 bg-amber-50 px-4 py-2.5" role="region" aria-label="Important notice">
+        <p className="text-[15px] font-medium text-amber-900">
+          This is guidance only.
+        </p>
+        <p className="mt-1 text-[15px] text-amber-800">
+          Do not send money or share personal information until you have verified things independently.
+        </p>
+      </div>
 
-      <div className="mt-8 space-y-6">
-        <form onSubmit={handleCheck} className="space-y-4">
-          <Textarea
-            label="Text to check"
-            value={text}
-            onChange={(e) => setText(e.target.value)}
-            placeholder="Paste the email, text message, or other content you want to check..."
-            rows={6}
-            minLength={10}
-          />
-          <Button type="submit" isLoading={isLoading} disabled={text.length < 10}>
-            Check for scams
-          </Button>
-        </form>
-
-        {result && (
-          <ScamResultCard
-            flagged={result.flagged}
-            matches={result.matches}
-          />
-        )}
+      <div className="mt-10">
+        <ScamShieldClient scans={scans} familyMembers={familyMembers} />
       </div>
     </div>
   );

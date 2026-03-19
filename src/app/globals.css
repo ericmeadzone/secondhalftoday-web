@@ -1,26 +1,243 @@
+@import url("https://fonts.googleapis.com/css2?family=Lora:wght@400;600&family=Source+Sans+3:wght@400;500;600&display=swap");
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --font-body: "Source Sans 3", sans-serif;
+  --font-display: "Lora", serif;
+
+  --font-size-h1: 26px;
+  --font-size-h2: 20px;
+  --font-size-card-title: 18px;
+  --font-size-body: 16px;
+  --font-size-label: 16px;
+  --font-size-input: 17px;
+  --font-size-meta: 14px;
+  --font-size-pill: 12px;
+  --font-size-button: 17px;
+
+  --line-height-body: 1.65;
+  --line-height-heading: 1.25;
+  --line-height-label: 1.4;
+
+  --color-brand-primary: #c17d2a;
+  --color-brand-primary-dark: #9a6120;
+  --color-brand-primary-bg: #fff3e0;
+
+  --color-bg-page: #f7f5f0;
+  --color-bg-card: #ffffff;
+  --color-bg-subtle: #fafaf8;
+  --color-border-light: #e8e4dc;
+  --color-border-medium: #d5d0c8;
+  --color-text-primary: #1e1c18;
+  --color-text-secondary: #5a5750;
+  --color-text-muted: #9b9890;
+
+  --color-danger: #c0392b;
+  --color-danger-bg: #fff0ee;
+  --color-danger-border: #e8a49a;
+  --color-danger-text: #8b1a10;
+  --color-warning: #e67e22;
+  --color-warning-bg: #fffbf0;
+  --color-warning-border: #f5cba7;
+  --color-success: #27ae60;
+  --color-success-bg: #f0faf0;
+  --color-success-border: #a8dfba;
+  --color-success-text: #1a5c35;
+  --color-info: #2471a3;
+  --color-info-bg: #ebf5fb;
+  --color-info-border: #aed6f1;
+  --color-info-text: #1a5276;
+
+  --color-myday: #2471a3;
+  --color-myhome: #27ae60;
+  --color-scamshield: #e67e22;
+
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --radius-full: 9999px;
+
+  --shadow-card: 0 1px 4px rgba(0, 0, 0, 0.06);
+  --shadow-hover: 0 2px 10px rgba(0, 0, 0, 0.08);
+  --shadow-modal: 0 8px 32px rgba(0, 0, 0, 0.14);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--color-bg-page);
+  --color-foreground: var(--color-text-primary);
+  --font-sans: var(--font-body);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+  font-weight: 400;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-bg-page);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
 }
+
+h1 {
+  font-family: var(--font-display);
+  font-size: var(--font-size-h1);
+  font-weight: 600;
+  line-height: var(--line-height-heading);
+  color: var(--color-text-primary);
+}
+
+h2 {
+  font-family: var(--font-display);
+  font-size: var(--font-size-h2);
+  font-weight: 600;
+  line-height: var(--line-height-heading);
+  color: var(--color-text-primary);
+}
+
+label {
+  font-size: var(--font-size-label);
+  font-weight: 500;
+  line-height: var(--line-height-label);
+}
+
+input,
+select,
+textarea,
+button {
+  font-family: var(--font-body);
+}
+
+input,
+select {
+  min-height: 52px;
+  font-size: var(--font-size-input);
+}
+
+textarea {
+  min-height: 100px;
+  font-size: var(--font-size-body);
+}
+
+a,
+button,
+input,
+select,
+textarea,
+[role="button"] {
+  min-height: 44px;
+}
+
+.medications-print-only {
+  display: none;
+}
+
+@media print {
+  aside,
+  header {
+    display: none !important;
+  }
+
+  #main-content {
+    padding: 0 !important;
+  }
+
+  .print-hidden {
+    display: none !important;
+  }
+
+  .medications-print-only {
+    display: block !important;
+  }
+
+  body {
+    background: #fff !important;
+    color: #111 !important;
+    font-size: 14px;
+    line-height: 1.45;
+  }
+
+  .medications-print-only table,
+  .medications-print-only th,
+  .medications-print-only td {
+    border: 1px solid #d5d0c8;
+  }
+
+  .medications-print-only th,
+  .medications-print-only td {
+    padding: 8px;
+    vertical-align: top;
+  }
+
+  .emergency-card-editor > :not(.mt-6) {
+    display: none !important;
+  }
+
+  .emergency-card-editor .mt-6 > :first-child {
+    display: none !important;
+  }
+
+  .emergency-card-editor .emergency-preview-column {
+    position: static !important;
+    display: block !important;
+    width: 100% !important;
+  }
+
+  .emergency-card-editor .emergency-preview-column .lg\:hidden {
+    display: none !important;
+  }
+
+  .emergency-card-editor .emergency-preview-column .hidden.lg\:block {
+    display: block !important;
+  }
+
+  .emergency-print-card {
+    max-width: 3.375in;
+    min-height: 2.125in;
+    margin: 0 auto;
+    border: 1px solid #1e1c18 !important;
+    box-shadow: none !important;
+    border-radius: 8px !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .emergency-print-card .emergency-print-title {
+    font-size: 14px !important;
+    letter-spacing: 0.06em;
+  }
+
+  .emergency-print-card p,
+  .emergency-print-card li {
+    font-size: 11px !important;
+    line-height: 1.35 !important;
+    color: #111 !important;
+  }
+
+  .emergency-print-card .emergency-print-allergies {
+    color: #8b1a10 !important;
+    font-weight: 600 !important;
+  }
+
+  .emergency-print-card .emergency-print-list {
+    margin-top: 2px;
+    margin-bottom: 2px;
+  }
+
+  .emergency-print-card .emergency-print-footer {
+    font-size: 10px !important;
+    color: #444 !important;
+    margin-top: 8px !important;
+  }
+}
+

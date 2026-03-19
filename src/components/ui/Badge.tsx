@@ -6,15 +6,15 @@ interface BadgeProps {
 
 export function Badge({ children, variant = "default", className = "" }: BadgeProps) {
   const variants = {
-    default: "bg-slate-100 text-slate-700",
-    success: "bg-green-100 text-green-800",
-    warning: "bg-amber-100 text-amber-800",
-    danger: "bg-red-100 text-red-800",
+    default: "bg-[var(--color-bg-subtle)] text-[var(--color-text-secondary)]",
+    success: "bg-[var(--color-success-bg)] text-[var(--color-success-text)]",
+    warning: "bg-[var(--color-warning-bg)] text-[#7D6608]",
+    danger: "bg-[var(--color-danger-bg)] text-[var(--color-danger-text)]",
   };
 
   return (
     <span
-      className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ${variants[variant]} ${className}`}
+      className={`inline-flex items-center rounded-[var(--radius-full)] px-[10px] py-[3px] text-[12px] font-semibold ${variants[variant]} ${className}`}
     >
       {children}
     </span>

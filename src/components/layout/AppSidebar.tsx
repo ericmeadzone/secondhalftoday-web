@@ -3,68 +3,113 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
-  Calendar,
+  CalendarDays,
+  FolderOpen,
+  Pill,
   Home,
-  Shield,
+  ShieldCheck,
+  Users,
   LayoutDashboard,
+  Sparkles,
   Settings,
 } from "lucide-react";
 import { MODULES } from "@/lib/modules";
 import { APP_NAME } from "@/lib/constants";
 
 const iconMap = {
-  Calendar,
+  Calendar: CalendarDays,
+  Folder: FolderOpen,
+  Pill,
   Home,
-  Shield,
+  Shield: ShieldCheck,
+  Users,
 };
 
-export function AppSidebar() {
+interface AppSidebarProps {
+  flaggedScamCount?: number;
+}
+
+export function AppSidebar({ flaggedScamCount = 0 }: AppSidebarProps) {
   const pathname = usePathname();
+  // Onboarding should remain distraction-free if sidebar is ever mounted there.
+  if (pathname.startsWith("/onboarding")) return null;
+  const baseItemClass =
+    "flex min-h-[44px] items-center gap-[10px] rounded-[var(--radius-md)] px-[18px] py-[11px] text-[15px] text-[var(--color-text-secondary)] transition";
 
   return (
-    <aside className="flex w-64 flex-col border-r border-slate-200 bg-slate-50">
-      <div className="flex h-16 items-center border-b border-slate-200 px-4">
-        <Link href="/dashboard" className="font-semibold text-slate-900">
+    <aside className="flex w-[196px] flex-col border-r border-[var(--color-border-light)] bg-white">
+      <div className="flex h-16 items-center border-b border-[var(--color-border-light)] px-5">
+        <Link href="/dashboard" className="font-[var(--font-display)] text-lg font-semibold text-[var(--color-text-primary)]">
           {APP_NAME}
         </Link>
       </div>
-      <nav className="flex-1 space-y-1 p-2">
+      <nav className="flex-1 space-y-1 p-3" aria-label="Main navigation">
         <Link
           href="/dashboard"
-          className={`flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium ${
+          className={`${baseItemClass} ${
             pathname === "/dashboard"
-              ? "bg-amber-50 text-amber-900"
-              : "text-slate-700 hover:bg-slate-100"
+              ? "bg-[var(--color-brand-primary-bg)] font-semibold text-[var(--color-brand-primary-dark)]"
+              : "hover:bg-[var(--color-bg-page)]"
           }`}
         >
-          <LayoutDashboard className="h-5 w-5" />
+          <LayoutDashboard width={18} height={18} strokeWidth={1.75} />
           Dashboard
+        </Link>
+        <Link
+          href="/assistant"
+          className={`${baseItemClass} ${
+            pathname === "/assistant"
+              ? "bg-[var(--color-brand-primary-bg)] font-semibold text-[var(--color-brand-primary-dark)]"
+              : "hover:bg-[var(--color-bg-page)]"
+          }`}
+        >
+          <Sparkles width={18} height={18} strokeWidth={1.75} />
+          My Assistant
         </Link>
         {MODULES.map((mod) => {
           const Icon = iconMap[mod.icon as keyof typeof iconMap];
           const isActive = pathname.startsWith(mod.href);
+          const isScamShield = mod.href === "/scam-shield";
           return (
             <Link
               key={mod.id}
               href={mod.href}
-              className={`flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium ${
-                isActive ? "bg-amber-50 text-amber-900" : "text-slate-700 hover:bg-slate-100"
+              className={`${baseItemClass} ${
+                isActive
+                  ? "bg-[var(--color-brand-primary-bg)] font-semibold text-[var(--color-brand-primary-dark)]"
+                  : "hover:bg-[var(--color-bg-page)]"
               }`}
             >
-              {Icon && <Icon className="h-5 w-5" />}
-              {mod.title}
+              {Icon && <Icon width={18} height={18} strokeWidth={1.75} />}
+              <span>{mod.title}</span>
+              {isScamShield && flaggedScamCount > 0 && (
+                <span className="ml-auto inline-flex min-w-[20px] items-center justify-center rounded-[var(--radius-full)] bg-[var(--color-danger)] px-[7px] py-[1px] text-[11px] font-semibold text-white">
+                  {flaggedScamCount}
+                </span>
+              )}
             </Link>
           );
         })}
         <Link
-          href="/settings"
-          className={`flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium ${
-            pathname === "/settings"
-              ? "bg-amber-50 text-amber-900"
-              : "text-slate-700 hover:bg-slate-100"
+          href="/people"
+          className={`${baseItemClass} ${
+            pathname === "/people"
+              ? "bg-[var(--color-brand-primary-bg)] font-semibold text-[var(--color-brand-primary-dark)]"
+              : "hover:bg-[var(--color-bg-page)]"
           }`}
         >
-          <Settings className="h-5 w-5" />
+          <Users width={18} height={18} strokeWidth={1.75} />
+          My People
+        </Link>
+        <Link
+          href="/settings"
+          className={`${baseItemClass} ${
+            pathname === "/settings"
+              ? "bg-[var(--color-brand-primary-bg)] font-semibold text-[var(--color-brand-primary-dark)]"
+              : "hover:bg-[var(--color-bg-page)]"
+          }`}
+        >
+          <Settings width={18} height={18} strokeWidth={1.75} />
           Settings
         </Link>
       </nav>

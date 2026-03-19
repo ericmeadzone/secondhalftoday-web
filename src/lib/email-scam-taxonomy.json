@@ -1,0 +1,388 @@
+{
+  "keywordCategories": [
+    {
+      "id": "urgency",
+      "name": "Urgency / pressure",
+      "terms": [
+        { "phrase": "urgent", "weight": 6 },
+        { "phrase": "immediate action required", "weight": 12 },
+        { "phrase": "act now", "weight": 10 },
+        { "phrase": "final notice", "weight": 10 },
+        { "phrase": "today", "weight": 4 },
+        { "phrase": "now", "weight": 3 },
+        { "phrase": "deadline", "weight": 7 },
+        { "phrase": "expires today", "weight": 10 },
+        { "phrase": "overdue", "weight": 8 },
+        { "phrase": "last warning", "weight": 10 },
+        { "phrase": "respond immediately", "weight": 10 },
+        { "phrase": "time sensitive", "weight": 8 },
+        { "phrase": "failure to respond", "weight": 9 },
+        { "phrase": "avoid interruption", "weight": 9 }
+      ]
+    },
+    {
+      "id": "fear_threat",
+      "name": "Fear / threat / loss",
+      "terms": [
+        { "phrase": "suspended", "weight": 10 },
+        { "phrase": "account suspended", "weight": 14 },
+        { "phrase": "locked", "weight": 9 },
+        { "phrase": "disabled", "weight": 9 },
+        { "phrase": "restricted", "weight": 9 },
+        { "phrase": "unauthorized activity", "weight": 14 },
+        { "phrase": "unusual activity", "weight": 12 },
+        { "phrase": "suspicious activity", "weight": 12 },
+        { "phrase": "compromised", "weight": 12 },
+        { "phrase": "violation", "weight": 10 },
+        { "phrase": "legal action", "weight": 16 },
+        { "phrase": "arrest warrant", "weight": 20 },
+        { "phrase": "penalty", "weight": 10 },
+        { "phrase": "late fee", "weight": 7 },
+        { "phrase": "service interruption", "weight": 9 },
+        { "phrase": "shut off", "weight": 12 },
+        { "phrase": "termination", "weight": 10 },
+        { "phrase": "lose access", "weight": 10 }
+      ]
+    },
+    {
+      "id": "credential_theft",
+      "name": "Credential theft / account takeover",
+      "terms": [
+        { "phrase": "verify your account", "weight": 16 },
+        { "phrase": "confirm your account", "weight": 14 },
+        { "phrase": "login", "weight": 8 },
+        { "phrase": "sign in", "weight": 8 },
+        { "phrase": "password", "weight": 10 },
+        { "phrase": "reset password", "weight": 12 },
+        { "phrase": "passcode", "weight": 16 },
+        { "phrase": "one-time code", "weight": 22 },
+        { "phrase": "verification code", "weight": 20 },
+        { "phrase": "authenticate", "weight": 12 },
+        { "phrase": "validate", "weight": 10 },
+        { "phrase": "confirm identity", "weight": 14 },
+        { "phrase": "update your details", "weight": 14 },
+        { "phrase": "security check", "weight": 10 },
+        { "phrase": "unlock your mailbox", "weight": 16 },
+        { "phrase": "email will be deactivated", "weight": 18 },
+        { "phrase": "storage is full", "weight": 12 },
+        { "phrase": "mailbox full", "weight": 12 }
+      ]
+    },
+    {
+      "id": "payment_invoice",
+      "name": "Payment / invoice / billing fraud",
+      "terms": [
+        { "phrase": "invoice", "weight": 10 },
+        { "phrase": "payment due", "weight": 14 },
+        { "phrase": "outstanding balance", "weight": 14 },
+        { "phrase": "overdue balance", "weight": 15 },
+        { "phrase": "billing issue", "weight": 10 },
+        { "phrase": "settlement", "weight": 10 },
+        { "phrase": "pay now", "weight": 16 },
+        { "phrase": "remit payment", "weight": 15 },
+        { "phrase": "refund", "weight": 8 },
+        { "phrase": "reimbursement", "weight": 8 },
+        { "phrase": "transaction failed", "weight": 10 },
+        { "phrase": "account payable", "weight": 10 },
+        { "phrase": "direct deposit update", "weight": 20 },
+        { "phrase": "payroll update", "weight": 18 },
+        { "phrase": "new payment instructions", "weight": 22 },
+        { "phrase": "updated banking details", "weight": 25 },
+        { "phrase": "ACH update", "weight": 22 },
+        { "phrase": "routing number", "weight": 18 }
+      ]
+    },
+    {
+      "id": "high_risk_payment",
+      "name": "High-risk payment methods",
+      "terms": [
+        { "phrase": "wire transfer", "weight": 28 },
+        { "phrase": "bank transfer", "weight": 18 },
+        { "phrase": "send funds", "weight": 18 },
+        { "phrase": "gift card", "weight": 30 },
+        { "phrase": "apple gift card", "weight": 30 },
+        { "phrase": "steam card", "weight": 28 },
+        { "phrase": "prepaid card", "weight": 26 },
+        { "phrase": "bitcoin", "weight": 25 },
+        { "phrase": "crypto", "weight": 24 },
+        { "phrase": "cryptocurrency", "weight": 24 },
+        { "phrase": "zelle", "weight": 16 },
+        { "phrase": "venmo", "weight": 12 },
+        { "phrase": "cash app", "weight": 14 },
+        { "phrase": "western union", "weight": 22 },
+        { "phrase": "moneygram", "weight": 20 }
+      ]
+    },
+    {
+      "id": "impersonation",
+      "name": "Impersonation of trusted brands / authorities",
+      "terms": [
+        { "phrase": "bank", "weight": 8 },
+        { "phrase": "credit union", "weight": 8 },
+        { "phrase": "paypal", "weight": 10 },
+        { "phrase": "amazon", "weight": 8 },
+        { "phrase": "apple", "weight": 8 },
+        { "phrase": "microsoft", "weight": 8 },
+        { "phrase": "google", "weight": 8 },
+        { "phrase": "docusign", "weight": 10 },
+        { "phrase": "fedex", "weight": 8 },
+        { "phrase": "ups", "weight": 8 },
+        { "phrase": "usps", "weight": 8 },
+        { "phrase": "irs", "weight": 14 },
+        { "phrase": "social security", "weight": 16 },
+        { "phrase": "medicare", "weight": 16 },
+        { "phrase": "medicaid", "weight": 14 },
+        { "phrase": "support team", "weight": 8 },
+        { "phrase": "administrator", "weight": 8 },
+        { "phrase": "fraud department", "weight": 10 },
+        { "phrase": "customer service", "weight": 6 },
+        { "phrase": "escrow officer", "weight": 16 },
+        { "phrase": "title company", "weight": 16 },
+        { "phrase": "attorney", "weight": 12 },
+        { "phrase": "ceo", "weight": 10 },
+        { "phrase": "payroll", "weight": 12 },
+        { "phrase": "human resources", "weight": 10 }
+      ]
+    },
+    {
+      "id": "attachment_link_bait",
+      "name": "Attachment / link bait",
+      "terms": [
+        { "phrase": "open attachment", "weight": 14 },
+        { "phrase": "see attached", "weight": 8 },
+        { "phrase": "attached invoice", "weight": 18 },
+        { "phrase": "attached receipt", "weight": 14 },
+        { "phrase": "attached document", "weight": 10 },
+        { "phrase": "secure document", "weight": 16 },
+        { "phrase": "shared file", "weight": 12 },
+        { "phrase": "click here", "weight": 12 },
+        { "phrase": "review document", "weight": 12 },
+        { "phrase": "view message", "weight": 10 },
+        { "phrase": "voicemail", "weight": 12 },
+        { "phrase": "fax", "weight": 12 },
+        { "phrase": "scanned document", "weight": 12 },
+        { "phrase": "download file", "weight": 14 },
+        { "phrase": "view pdf", "weight": 10 },
+        { "phrase": "release attached", "weight": 10 },
+        { "phrase": "statement attached", "weight": 12 }
+      ]
+    },
+    {
+      "id": "delivery_shipping",
+      "name": "Delivery / shipping scams",
+      "terms": [
+        { "phrase": "package", "weight": 8 },
+        { "phrase": "shipment", "weight": 8 },
+        { "phrase": "tracking", "weight": 8 },
+        { "phrase": "failed delivery", "weight": 12 },
+        { "phrase": "redelivery", "weight": 12 },
+        { "phrase": "delivery fee", "weight": 14 },
+        { "phrase": "address confirmation", "weight": 12 },
+        { "phrase": "customs hold", "weight": 12 },
+        { "phrase": "parcel", "weight": 8 },
+        { "phrase": "courier", "weight": 8 },
+        { "phrase": "claim package", "weight": 10 }
+      ]
+    },
+    {
+      "id": "secrecy",
+      "name": "Secrecy / isolation / social engineering",
+      "terms": [
+        { "phrase": "confidential", "weight": 16 },
+        { "phrase": "keep this private", "weight": 20 },
+        { "phrase": "do not tell anyone", "weight": 28 },
+        { "phrase": "do not discuss", "weight": 24 },
+        { "phrase": "discreetly", "weight": 18 },
+        { "phrase": "only you", "weight": 14 },
+        { "phrase": "secret", "weight": 18 },
+        { "phrase": "handle personally", "weight": 18 },
+        { "phrase": "avoid calling", "weight": 20 },
+        { "phrase": "reply by email only", "weight": 18 },
+        { "phrase": "do not contact bank", "weight": 24 },
+        { "phrase": "do not involve family", "weight": 30 }
+      ]
+    },
+    {
+      "id": "emotional_elder",
+      "name": "Emotional manipulation / elder fraud",
+      "terms": [
+        { "phrase": "emergency", "weight": 14 },
+        { "phrase": "help me", "weight": 10 },
+        { "phrase": "stranded", "weight": 18 },
+        { "phrase": "hospital", "weight": 14 },
+        { "phrase": "bail", "weight": 22 },
+        { "phrase": "arrested", "weight": 20 },
+        { "phrase": "accident", "weight": 14 },
+        { "phrase": "grandchild", "weight": 22 },
+        { "phrase": "grandma", "weight": 16 },
+        { "phrase": "grandpa", "weight": 16 },
+        { "phrase": "please don't tell", "weight": 26 },
+        { "phrase": "i need money now", "weight": 24 },
+        { "phrase": "family emergency", "weight": 18 },
+        { "phrase": "traveling and stuck", "weight": 18 },
+        { "phrase": "romance", "weight": 12 },
+        { "phrase": "soulmate", "weight": 12 }
+      ]
+    },
+    {
+      "id": "government_benefits",
+      "name": "Government / benefits / identity scams",
+      "terms": [
+        { "phrase": "social security suspended", "weight": 24 },
+        { "phrase": "medicare card", "weight": 18 },
+        { "phrase": "benefit update", "weight": 16 },
+        { "phrase": "benefit suspension", "weight": 20 },
+        { "phrase": "irs refund", "weight": 16 },
+        { "phrase": "tax penalty", "weight": 16 },
+        { "phrase": "official notice", "weight": 14 },
+        { "phrase": "government grant", "weight": 14 },
+        { "phrase": "verify ssn", "weight": 24 },
+        { "phrase": "identity verification", "weight": 16 },
+        { "phrase": "benefits department", "weight": 14 }
+      ]
+    },
+    {
+      "id": "tech_support",
+      "name": "Tech support / device compromise scams",
+      "terms": [
+        { "phrase": "virus detected", "weight": 18 },
+        { "phrase": "your computer is infected", "weight": 24 },
+        { "phrase": "call support now", "weight": 18 },
+        { "phrase": "microsoft support", "weight": 16 },
+        { "phrase": "apple support", "weight": 16 },
+        { "phrase": "remote access", "weight": 24 },
+        { "phrase": "screen sharing", "weight": 18 },
+        { "phrase": "security breach", "weight": 16 },
+        { "phrase": "malware alert", "weight": 18 },
+        { "phrase": "subscription renewed", "weight": 14 },
+        { "phrase": "charge will apply", "weight": 14 },
+        { "phrase": "cancel now", "weight": 12 }
+      ]
+    },
+    {
+      "id": "too_good_to_be_true",
+      "name": "Too-good-to-be-true / reward / prize",
+      "terms": [
+        { "phrase": "winner", "weight": 12 },
+        { "phrase": "reward", "weight": 10 },
+        { "phrase": "prize", "weight": 14 },
+        { "phrase": "bonus", "weight": 10 },
+        { "phrase": "free gift", "weight": 14 },
+        { "phrase": "exclusive offer", "weight": 10 },
+        { "phrase": "guaranteed returns", "weight": 22 },
+        { "phrase": "risk-free investment", "weight": 24 },
+        { "phrase": "claim now", "weight": 12 },
+        { "phrase": "limited offer", "weight": 10 },
+        { "phrase": "inheritance", "weight": 22 },
+        { "phrase": "unclaimed funds", "weight": 20 }
+      ]
+    },
+    {
+      "id": "bec_process_change",
+      "name": "Business email compromise / process change",
+      "terms": [
+        { "phrase": "change payment instructions", "weight": 30 },
+        { "phrase": "update wire instructions", "weight": 34 },
+        { "phrase": "send wire today", "weight": 34 },
+        { "phrase": "new bank account", "weight": 32 },
+        { "phrase": "banking details changed", "weight": 32 },
+        { "phrase": "use this account instead", "weight": 30 },
+        { "phrase": "bypass normal process", "weight": 28 },
+        { "phrase": "do not call to verify", "weight": 34 },
+        { "phrase": "urgent closing funds", "weight": 34 },
+        { "phrase": "escrow update", "weight": 26 },
+        { "phrase": "title update", "weight": 24 },
+        { "phrase": "vendor account changed", "weight": 28 },
+        { "phrase": "supplier banking update", "weight": 28 }
+      ]
+    },
+    {
+      "id": "scam_fraud_language",
+      "name": "Scam / fraud language",
+      "terms": [
+        { "phrase": "scam", "weight": 6 },
+        { "phrase": "fraud", "weight": 6 },
+        { "phrase": "fraud alert", "weight": 8 },
+        { "phrase": "scam alert", "weight": 8 },
+        { "phrase": "phishing", "weight": 8 },
+        { "phrase": "phishing attempt", "weight": 10 },
+        { "phrase": "fraudulent", "weight": 8 },
+        { "phrase": "suspicious message", "weight": 6 },
+        { "phrase": "scam protection", "weight": 4 },
+        { "phrase": "fraud protection", "weight": 4 },
+        { "phrase": "anti-fraud", "weight": 3 }
+      ]
+    }
+  ],
+  "attachmentRules": [
+    { "pattern": "invoice.pdf", "weight": 12, "category": "attachment_link_bait" },
+    { "pattern": "receipt.pdf", "weight": 10, "category": "attachment_link_bait" },
+    { "pattern": "document.html", "weight": 18, "category": "attachment_link_bait" },
+    { "pattern": "voicemail.html", "weight": 20, "category": "attachment_link_bait" },
+    { "pattern": "securemessage.html", "weight": 20, "category": "attachment_link_bait" },
+    { "pattern": "payment_copy.zip", "weight": 22, "category": "attachment_link_bait" },
+    { "pattern": "remittance.zip", "weight": 22, "category": "attachment_link_bait" },
+    { "pattern": ".zip", "weight": 20, "category": "attachment_link_bait" },
+    { "pattern": ".html", "weight": 20, "category": "attachment_link_bait" },
+    { "pattern": ".exe", "weight": 35, "category": "attachment_link_bait" },
+    { "pattern": ".scr", "weight": 40, "category": "attachment_link_bait" }
+  ],
+  "comboBonuses": [
+    { "triggerCategories": ["urgency", "credential_theft"], "bonus": 18, "description": "urgency + credential theft" },
+    { "triggerCategories": ["urgency", "payment_invoice"], "bonus": 20, "description": "urgency + payment request" },
+    { "triggerCategories": ["urgency", "fear_threat"], "bonus": 14, "description": "urgency + fear/threat" },
+    { "triggerCategories": ["impersonation", "credential_theft"], "bonus": 20, "description": "impersonation + credential theft" },
+    { "triggerCategories": ["impersonation", "payment_invoice"], "bonus": 24, "description": "impersonation + payment request" },
+    { "triggerCategories": ["impersonation", "attachment_link_bait"], "bonus": 14, "description": "impersonation + attachment/link bait" },
+    { "triggerCategories": ["payment_invoice", "attachment_link_bait"], "bonus": 18, "description": "invoice + attachment/link bait" },
+    { "triggerCategories": ["delivery_shipping", "attachment_link_bait"], "bonus": 16, "description": "shipping + fee + click here (simplified: delivery + link bait)" },
+    { "triggerCategories": ["secrecy", "payment_invoice"], "bonus": 26, "description": "secrecy + payment request" },
+    { "triggerCategories": ["secrecy", "high_risk_payment"], "bonus": 32, "description": "secrecy + gift card / wire transfer" },
+    { "triggerCategories": ["government_benefits", "fear_threat", "credential_theft"], "bonus": 26, "description": "government + threat + identity request" },
+    { "triggerCategories": ["emotional_elder", "payment_invoice"], "bonus": 28, "description": "grandchild/family emergency + money request" },
+    { "triggerCategories": ["tech_support", "urgency"], "bonus": 18, "description": "tech support + phone number + urgency" },
+    { "triggerCategories": ["payment_invoice", "bec_process_change"], "bonus": 24, "description": "payroll/direct deposit + bank detail change" },
+    { "triggerCategories": ["impersonation", "bec_process_change"], "bonus": 32, "description": "escrow/title + wire/update banking" },
+    { "triggerCategories": ["credential_theft", "urgency"], "bonus": 24, "description": "one-time code + urgent verification" },
+    { "triggerCategories": ["fear_threat", "attachment_link_bait"], "bonus": 20, "description": "account suspended + click here" },
+    { "triggerCategories": ["scam_fraud_language", "urgency"], "bonus": 10, "description": "scam/fraud language + urgent action" },
+    { "triggerCategories": ["scam_fraud_language", "attachment_link_bait"], "bonus": 12, "description": "scam/fraud language + click here" },
+    { "triggerCategories": ["scam_fraud_language", "credential_theft"], "bonus": 18, "description": "scam/fraud language + verify/login/password/one-time code" },
+    { "triggerCategories": ["scam_fraud_language", "payment_invoice"], "bonus": 16, "description": "scam/fraud language + payment request" },
+    { "triggerCategories": ["scam_fraud_language", "impersonation"], "bonus": 12, "description": "scam/fraud language + impersonation of bank/government/brand" }
+  ],
+  "contextMultipliers": [
+    { "id": "unknown_sender_money_creds", "value": 1.25, "reason": "Unexpected email from unknown sender discussing money/credentials" },
+    { "id": "reply_to_mismatch", "value": 1.2, "reason": "Reply-to mismatches brand/domain" },
+    { "id": "display_name_domain_mismatch", "value": 1.2, "reason": "Sender display name looks trusted but domain is unrelated" },
+    { "id": "elder_targets", "value": 1.2, "reason": "Mentions older-adult targets like Medicare/Social Security/grandchild emergency" },
+    { "id": "secrecy_or_bypass", "value": 1.3, "reason": "Requests secrecy or bypassing verification" }
+  ],
+  "dampeners": [
+    { "id": "trusted_thread", "value": 15, "reason": "Clearly part of an existing trusted thread" },
+    { "id": "informational_only", "value": 12, "reason": "Purely informational, no action requested" },
+    { "id": "no_links_attachments_request", "value": 10, "reason": "No links, no attachments, no request for money or credentials" },
+    { "id": "sender_reply_to_match", "value": 12, "reason": "Sender and reply-to match verified known domain" },
+    { "id": "transactional_expected", "value": 10, "reason": "Language is transactional and expected based on recent user behavior" },
+    { "id": "explicit_verify_advice", "value": 8, "reason": "Explicit advice to verify through official website/phone" },
+    { "id": "educational_scam_fraud", "value": 18, "reason": "Email is clearly educational about scams/fraud prevention" },
+    { "id": "warns_avoid_links_credentials", "value": 12, "reason": "Warns user to avoid clicking links or sharing credentials" },
+    { "id": "no_action_beyond_safety_awareness", "value": 10, "reason": "No request for action beyond general safety awareness" },
+    { "id": "advises_official_website_phone", "value": 8, "reason": "Message advises going directly to official website or phone number" },
+    { "id": "trusted_sender_safety_guidance", "value": 10, "reason": "Known trusted sender distributing consumer safety guidance" }
+  ],
+  "riskBands": [
+    { "min": 0, "max": 19, "level": "Low" },
+    { "min": 20, "max": 39, "level": "Medium" },
+    { "min": 40, "max": 69, "level": "High" },
+    { "min": 70, "max": 100, "level": "Critical" }
+  ],
+  "safeVerificationSteps": [
+    "Do not click links in the email",
+    "Do not open unexpected attachments",
+    "Do not call phone numbers listed in the email",
+    "Go directly to the company's official website",
+    "Call the company using a trusted phone number from a bill, bank card, or official website",
+    "Ask a trusted family member or advisor if unsure"
+  ]
+}

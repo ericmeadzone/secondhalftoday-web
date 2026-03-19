@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { LogOut } from "lucide-react";
+import { usePathname } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { Button } from "@/components/ui/Button";
 
@@ -11,6 +12,10 @@ interface AppHeaderProps {
 
 export function AppHeader({ userEmail }: AppHeaderProps) {
   const supabase = createClient();
+  const pathname = usePathname();
+
+  // Onboarding should remain distraction-free if header is ever mounted there.
+  if (pathname.startsWith("/onboarding")) return null;
 
   async function handleSignOut() {
     await supabase.auth.signOut();

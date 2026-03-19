@@ -1,3 +1,5 @@
+"use client";
+
 import { forwardRef } from "react";
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
@@ -20,20 +22,22 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     ref
   ) => {
     const base =
-      "inline-flex items-center justify-center font-medium rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none";
+      "inline-flex items-center justify-center whitespace-nowrap rounded-[var(--radius-md)] font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:pointer-events-none disabled:opacity-50";
     const variants = {
       primary:
-        "bg-amber-600 text-white hover:bg-amber-700 focus:ring-amber-500",
-      secondary: "bg-slate-100 text-slate-900 hover:bg-slate-200 focus:ring-slate-400",
+        "border border-transparent bg-[var(--color-brand-primary)] text-white hover:bg-[var(--color-brand-primary-dark)] focus:ring-[var(--color-brand-primary)]",
+      secondary:
+        "border border-[var(--color-border-medium)] bg-white text-[var(--color-text-primary)] hover:bg-[var(--color-bg-page)] focus:ring-[var(--color-border-medium)]",
       outline:
-        "border-2 border-slate-300 bg-transparent hover:bg-slate-50 focus:ring-slate-400",
-      ghost: "hover:bg-slate-100 focus:ring-slate-400",
-      danger: "bg-red-600 text-white hover:bg-red-700 focus:ring-red-500",
+        "border border-[var(--color-border-medium)] bg-transparent text-[var(--color-text-primary)] hover:bg-[var(--color-bg-subtle)] focus:ring-[var(--color-border-medium)]",
+      ghost:
+        "border border-transparent text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-subtle)] focus:ring-[var(--color-border-medium)]",
+      danger: "border border-transparent bg-[var(--color-danger)] text-white hover:bg-[#A93226] focus:ring-[var(--color-danger)]",
     };
     const sizes = {
-      sm: "px-3 py-1.5 text-sm",
-      md: "px-4 py-2 text-base",
-      lg: "px-6 py-3 text-lg",
+      sm: "min-h-[44px] px-4 py-2 text-base",
+      md: "min-h-[52px] px-6 py-2 text-[16px]",
+      lg: "min-h-[56px] px-7 py-2 text-[18px]",
     };
 
     return (

@@ -7,11 +7,25 @@ export const MODULES = [
     icon: "Calendar",
   },
   {
+    id: "medications",
+    title: "My Medications",
+    description: "Track medications, dosages, and refills",
+    href: "/medications",
+    icon: "Pill",
+  },
+  {
     id: "home",
     title: "My Home",
     description: "Bills, maintenance, and home responsibilities",
     href: "/home",
     icon: "Home",
+  },
+  {
+    id: "documents",
+    title: "My Documents",
+    description: "Record where important documents are stored",
+    href: "/documents",
+    icon: "Folder",
   },
   {
     id: "scam-shield",
