@@ -6,6 +6,9 @@ import { getCurrentUser } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
 
+/** Avoid build-time prerender (e.g. on Render) when Supabase env is only guaranteed at runtime. */
+export const dynamic = "force-dynamic";
+
 export default async function AppLayout({
   children,
 }: {

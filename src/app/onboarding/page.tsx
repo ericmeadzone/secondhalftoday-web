@@ -2,6 +2,9 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { OnboardingFlowClient } from "@/components/onboarding/OnboardingFlowClient";
 
+/** Avoid build-time prerender when Supabase env is only guaranteed at runtime. */
+export const dynamic = "force-dynamic";
+
 export default async function OnboardingPage({
   searchParams,
 }: {
