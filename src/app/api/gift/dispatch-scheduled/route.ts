@@ -3,6 +3,19 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { sendGiftEmail } from "@/lib/gift-email";
 import type { GiftPlan } from "@/lib/gifts";
 
+function dispatchErrorMessage(error: unknown): string {
+  if (error instanceof Error) return error.message;
+  if (typeof error === "object" && error !== null && "message" in error) {
+    const m = (error as { message: unknown }).message;
+    if (typeof m === "string" && m.length > 0) return m;
+  }
+  try {
+    return JSON.stringify(error);
+  } catch {
+    return "Dispatch failed";
+  }
+}
+
 export async function POST(request: Request) {
   try {
     const secret = request.headers.get("x-cron-secret");
@@ -56,11 +69,7 @@ export async function POST(request: Request) {
 
     return apiOk({ sentCount });
   } catch (error) {
-    return apiError(
-      error instanceof Error ? error.message : "Dispatch failed",
-      500,
-      "GIFT_DISPATCH_FAILED"
-    );
+    return apiError(dispatchErrorMessage(error), 500, "GIFT_DISPATCH_FAILED");
   }
 }
 
